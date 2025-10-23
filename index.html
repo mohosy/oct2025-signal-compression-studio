@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signal Compression Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1>Signal Compression Studio</h1>
+      <p>Compare run-length encoding and delta encoding on synthetic telemetry signals with live ratios.</p>
+    </header>
+
+    <section class="controls">
+      <label>
+        Signal Type
+        <select id="signalType">
+          <option value="sine">Sine Wave</option>
+          <option value="steps">Step Signal</option>
+          <option value="spikes">Sparse Spikes</option>
+          <option value="mixed">Mixed Telemetry</option>
+        </select>
+      </label>
+      <label>Length <input id="length" type="range" min="80" max="1200" value="420" /></label>
+      <label>Noise <input id="noise" type="range" min="0" max="40" value="8" /></label>
+      <button id="generate">Generate Signal</button>
+      <button id="compress">Compress</button>
+      <button id="export">Export JSON</button>
+      <span id="status">Ready</span>
+    </section>
+
+    <canvas id="chart" width="1120" height="520"></canvas>
+
+    <section class="layout">
+      <article class="panel">
+        <h2>Original Samples</h2>
+        <pre id="original"></pre>
+      </article>
+      <article class="panel">
+        <h2>RLE Stream</h2>
+        <pre id="rle"></pre>
+      </article>
+      <article class="panel">
+        <h2>Delta Stream</h2>
+        <pre id="delta"></pre>
+      </article>
+    </section>
+
+    <section id="metrics" class="metrics"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
